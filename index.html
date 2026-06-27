@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Greenfield — Websites, Web Apps & Mobile Apps</title>
+<meta name="description" content="Greenfield builds custom websites, web apps, and mobile apps for small businesses tired of bending around off-the-shelf tools. Based in Fort Worth, TX. Available everywhere." />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+<!-- Open Graph (Facebook, LinkedIn, iMessage previews) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Greenfield" />
+<meta property="og:title" content="Greenfield — Software that actually fits how your business works" />
+<meta property="og:description" content="Custom websites, web apps, and mobile apps for small businesses. Fixed scope, fixed price, direct line to the builder." />
+<meta property="og:url" content="https://greenfield.build" />
+<meta property="og:image" content="https://greenfield.build/og-image.png" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Greenfield — Software that actually fits how your business works" />
+<meta name="twitter:description" content="Custom websites, web apps, and mobile apps for small businesses." />
+<meta name="twitter:image" content="https://greenfield.build/og-image.png" />
+
+<!-- Theme color (mobile browser chrome) -->
+<meta name="theme-color" content="#0A0A0A" />
+<style>
+  :root{
+    --bg:#FAFAF6;
+    --bg-soft:#F2F2EC;
+    --surface:#FFFFFF;
+    --line:rgba(10,10,10,0.08);
+    --line-strong:rgba(10,10,10,0.14);
+    --ink:#0A0A0A;
+    --ink-muted:rgba(10,10,10,0.55);
+    --green:#16A34A;
+    --green-deep:#15803D;
+    --green-glow:rgba(22,163,74,0.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+    font-feature-settings:"ss01","cv11";
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--green);color:#000}
+
+  .mono{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;letter-spacing:0}
+  .container{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,246,0.85);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 28px;max-width:1180px;margin:0 auto;
+  }
+  .wordmark{
+    font-weight:700;font-size:1.1rem;letter-spacing:-0.02em;
+    display:flex;align-items:center;gap:10px;
+  }
+  .wordmark svg{flex-shrink:0}
+  .nav-links{display:flex;gap:30px;font-size:0.92rem;color:var(--ink-muted);font-family:inherit}
+  .nav-links a{transition:color .2s;position:relative}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{
+    background:var(--ink);color:#fff;
+    padding:10px 18px;border-radius:7px;font-size:0.88rem;font-weight:700;
+    transition:background .2s, transform .15s, box-shadow .2s;
+  }
+  .nav-cta:hover{background:var(--green-deep);transform:translateY(-1px);box-shadow:0 6px 18px rgba(22,163,74,0.3)}
+  @media (max-width:760px){.nav-links{display:none}}
+
+  /* HERO — dark */
+  .hero{
+    padding:110px 0 130px;position:relative;overflow:hidden;
+    background:#0A0A0A;color:#fff;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(800px 400px at 20% 30%, rgba(22,163,74,0.20), transparent 70%),
+      radial-gradient(600px 400px at 80% 70%, rgba(22,163,74,0.14), transparent 70%);
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 60% 60% at 50% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 60% 60% at 50% 40%, #000 30%, transparent 80%);
+    pointer-events:none;
+  }
+  .hero .container{position:relative;z-index:1}
+  .hero h1{color:#fff}
+  .hero p.lead{color:rgba(255,255,255,0.65)}
+  .hero .eyebrow{
+    color:#4ADE80;
+    border-color:rgba(255,255,255,0.18);
+    background:rgba(22,163,74,0.14);
+  }
+  .hero h1 .accent{color:#4ADE80}
+  .hero h1 .accent::after{display:none}
+  .hero .btn-primary{background:#fff;color:#0A0A0A}
+  .hero .btn-primary:hover{background:#16A34A;color:#fff;box-shadow:0 10px 28px rgba(22,163,74,0.4)}
+  .hero .btn-secondary{color:#fff;border-color:rgba(255,255,255,0.22)}
+  .hero .btn-secondary:hover{border-color:#fff;background:rgba(255,255,255,0.08)}
+  .eyebrow{
+    display:inline-block;
+    font-size:0.78rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;
+    color:var(--green-deep);
+    padding:6px 14px;border:1px solid var(--line-strong);
+    border-radius:999px;background:rgba(22,163,74,0.06);
+    margin-bottom:30px;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.4rem);
+    font-weight:800;letter-spacing:-0.04em;line-height:1.02;
+    margin-bottom:26px;max-width:1000px;
+  }
+  .hero h1 .accent{
+    color:var(--green);position:relative;
+  }
+  .hero p.lead{
+    font-size:clamp(1.05rem,1.5vw,1.2rem);
+    color:rgba(255,255,255,0.7);max-width:600px;margin-bottom:42px;
+  }
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 22px;border-radius:8px;
+    font-size:0.98rem;font-weight:600;letter-spacing:-0.005em;
+    transition:transform .15s, background .2s, box-shadow .2s, border-color .2s;
+    cursor:pointer;border:none;font-family:inherit;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:var(--green-deep);transform:translateY(-1px);box-shadow:0 10px 28px rgba(22,163,74,0.28)}
+  .btn-secondary{background:transparent;color:var(--ink);border:1px solid var(--line-strong)}
+  .btn-secondary:hover{border-color:var(--ink-muted);transform:translateY(-1px)}
+
+  /* SECTIONS */
+  section{padding:100px 0;border-top:1px solid var(--line)}
+  .section-head{margin-bottom:60px;max-width:680px}
+  .section-label{
+    display:inline-block;
+    font-size:0.78rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--green-deep);margin-bottom:14px;
+  }
+  .section-head h2{
+    font-size:clamp(2rem,4vw,3rem);
+    font-weight:800;letter-spacing:-0.03em;line-height:1.05;margin-bottom:16px;
+  }
+  .section-head p{color:var(--ink-muted);font-size:1.05rem}
+
+  /* SERVICES — stacked numbered list instead of cards */
+  #services{background:var(--bg-soft)}
+  .service-row{
+    display:grid;grid-template-columns:80px 1.2fr 2fr;gap:30px;
+    padding:32px 0;border-bottom:1px solid var(--line);
+    align-items:start;transition:padding-left .2s;
+  }
+  .service-row:last-child{border-bottom:none}
+  .service-row:hover{padding-left:8px}
+  .service-row:hover .service-num{color:var(--green)}
+  .service-num{
+    font-size:1.4rem;font-weight:600;color:var(--ink-muted);
+    transition:color .2s;
+  }
+  .service-title{font-size:1.4rem;font-weight:700;letter-spacing:-0.02em}
+  .service-body p{color:var(--ink-muted);margin-bottom:14px}
+  .service-body ul{
+    display:flex;flex-wrap:wrap;gap:6px;list-style:none;
+  }
+  .service-body ul li{
+    font-size:0.82rem;color:var(--ink-muted);
+    padding:4px 10px;border:1px solid var(--line);
+    border-radius:6px;background:var(--surface);
+  }
+  @media (max-width:760px){
+    .service-row{grid-template-columns:1fr;gap:14px}
+    .service-num{font-size:0.82rem}
+  }
+
+  /* APPROACH */
+  .approach-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+  }
+  @media (max-width:760px){.approach-grid{grid-template-columns:1fr}}
+  .approach-item{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:14px;padding:28px;
+    transition:border-color .2s, transform .2s;
+    position:relative;
+  }
+  .approach-item:hover{border-color:var(--green-deep);transform:translateY(-2px)}
+  .approach-item .num{
+    font-size:0.78rem;color:var(--green);margin-bottom:14px;
+    display:inline-block;
+  }
+  .approach-item h4{font-size:1.08rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px}
+  .approach-item p{color:var(--ink-muted);font-size:0.93rem}
+
+  /* WORK */
+  #work{background:var(--bg-soft)}
+  .work-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  @media (max-width:760px){.work-grid{grid-template-columns:1fr}}
+  .work-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;overflow:hidden;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+  }
+  .work-card:hover{transform:translateY(-4px);border-color:var(--green-deep);box-shadow:0 16px 36px rgba(0,0,0,0.10)}
+  .work-thumb{
+    aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at center, rgba(124,193,66,0.16), transparent 60%), #000;
+    padding:30px;
+  }
+  .work-thumb img{max-height:200px;width:auto;filter:drop-shadow(0 8px 24px rgba(46,122,255,0.4))}
+  .work-meta{padding:22px 24px;border-top:1px solid var(--line)}
+  .work-tag{
+    font-size:0.74rem;color:var(--green);margin-bottom:8px;display:block;
+  }
+  .work-meta h3{font-size:1.15rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:4px}
+  .work-meta p{color:var(--ink-muted);font-size:0.9rem}
+
+  .work-card.placeholder{background:transparent;border:1px dashed var(--line-strong)}
+  .work-card.placeholder .work-thumb{
+    background:transparent;color:var(--ink-muted);font-size:0.95rem;
+    flex-direction:column;gap:12px;text-align:center;
+  }
+  .work-card.placeholder .plus{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--line-strong);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.3rem;color:var(--green);font-weight:300;
+  }
+
+  /* APPS & TOOLS */
+  .apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:880px){.apps-grid{grid-template-columns:1fr}}
+  .app-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:28px;
+    transition:transform .25s, border-color .25s, box-shadow .25s;
+    display:flex;flex-direction:column;
+  }
+  .app-card:hover{
+    transform:translateY(-3px);border-color:var(--green);
+    box-shadow:0 14px 32px rgba(22,163,74,0.10);
+  }
+  .app-icon{
+    width:52px;height:52px;border-radius:12px;
+    background:linear-gradient(135deg, rgba(22,163,74,0.18), rgba(22,163,74,0.04));
+    border:1px solid rgba(22,163,74,0.22);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--green-deep);font-weight:800;font-size:1.4rem;
+    margin-bottom:20px;
+  }
+  .app-card h3{
+    font-size:1.2rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px;
+  }
+  .app-card p{color:var(--ink-muted);font-size:0.95rem;margin-bottom:18px;flex-grow:1}
+  .app-status{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.74rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--green-deep);
+  }
+  .app-status .dot{
+    width:7px;height:7px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 4px rgba(22,163,74,0.12);
+  }
+  .app-status.coming{color:var(--ink-muted)}
+  .app-status.coming .dot{background:var(--ink-muted);box-shadow:0 0 0 4px rgba(10,10,10,0.06)}
+
+  .apps-cta{
+    margin-top:40px;padding:32px 36px;
+    background:var(--ink);color:#fff;border-radius:16px;
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
+    flex-wrap:wrap;
+  }
+  .apps-cta h3{font-size:1.25rem;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px}
+  .apps-cta p{color:rgba(255,255,255,0.65);font-size:0.95rem}
+  .apps-cta .btn-primary{background:#fff;color:var(--ink)}
+  .apps-cta .btn-primary:hover{background:var(--green);color:#fff;box-shadow:0 10px 28px rgba(22,163,74,0.4)}
+
+  /* ABOUT */
+  .about-grid{
+    display:grid;grid-template-columns:1fr 1.4fr;gap:60px;align-items:center;
+  }
+  @media (max-width:760px){.about-grid{grid-template-columns:1fr;gap:30px}}
+  .about-photo{
+    aspect-ratio:1/1;border-radius:18px;
+    background:
+      radial-gradient(circle at 30% 30%, rgba(22,163,74,0.15), transparent 60%),
+      var(--surface);
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-size:6rem;font-weight:800;color:var(--green);
+    letter-spacing:-0.05em;
+  }
+  .about-text h2{
+    font-size:clamp(1.8rem,3.2vw,2.4rem);font-weight:800;
+    letter-spacing:-0.025em;line-height:1.1;margin-bottom:20px;
+  }
+  .about-text p{color:var(--ink-muted);font-size:1.04rem;margin-bottom:14px}
+
+  /* CONTACT */
+  #contact{background:var(--bg-soft)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  @media (max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  .contact-info p{color:var(--ink-muted);margin-bottom:22px;font-size:1rem}
+  .contact-info a.email-link{
+    display:inline-block;font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;
+    color:var(--green);border-bottom:2px solid rgba(22,163,74,0.4);padding-bottom:4px;
+    transition:border-color .2s;
+  }
+  .contact-info a.email-link:hover{border-bottom-color:var(--green)}
+  .contact-info .meta{margin-top:28px;font-size:0.88rem;color:var(--ink-muted)}
+  .contact-info .meta strong{color:var(--ink);display:block;margin-bottom:4px;font-weight:600}
+
+  form{display:flex;flex-direction:column;gap:14px}
+  form label{
+    font-size:0.74rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--ink-muted);
+  }
+  form .field{display:flex;flex-direction:column;gap:6px}
+  form input, form select, form textarea{
+    background:var(--bg);border:1px solid var(--line-strong);
+    border-radius:8px;padding:12px 14px;color:var(--ink);font-size:0.98rem;font-family:inherit;
+    transition:border-color .2s, background .2s;
+  }
+  form input:focus, form select:focus, form textarea:focus{
+    outline:none;border-color:var(--green-deep);background:#fff;
+  }
+  form textarea{min-height:110px;resize:vertical}
+  form button{
+    margin-top:8px;background:var(--ink);color:#fff;
+    padding:14px 22px;border-radius:8px;border:none;
+    font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;
+    transition:background .2s, transform .15s;
+  }
+  form button:hover{background:var(--green-deep);transform:translateY(-1px)}
+
+  /* FOOTER */
+  footer{
+    padding:50px 0 60px;text-align:center;
+    color:var(--ink-muted);font-size:0.88rem;
+    border-top:1px solid var(--line);
+  }
+  footer .wordmark{justify-content:center;margin-bottom:12px;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="wordmark" aria-label="Greenfield home">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="4" y1="9"  x2="28" y2="9"  stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/>
+        <line x1="4" y1="15" x2="28" y2="15" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+        <line x1="4" y1="21" x2="28" y2="21" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+        <line x1="4" y1="27" x2="28" y2="27" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      Greenfield
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#apps">Apps</a>
+      <a href="#about">About</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Start a project</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <span class="eyebrow">Independent Web &amp; App Studio</span>
+    <h1>Software that<br><span class="accent">actually fits</span><br>how your business works.</h1>
+    <p class="lead">Greenfield builds custom websites, web apps, and mobile apps for small businesses tired of bending around off-the-shelf tools.</p>
+    <div class="cta-row">
+      <a href="#contact" class="btn btn-primary">Start a project &rarr;</a>
+      <a href="#work" class="btn btn-secondary">See our work</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">services</div>
+      <h2>Three things, done well.</h2>
+      <p>From a one-page landing site to a custom application, we work from the ground up — and ship.</p>
+    </div>
+
+    <div class="service-row">
+      <div class="service-num">01</div>
+      <div class="service-title">Websites</div>
+      <div class="service-body">
+        <p>Marketing sites that turn visitors into customers — fast, sharp, and built to convert.</p>
+        <ul>
+          <li>Landing &amp; brochure sites</li>
+          <li>E-commerce</li>
+          <li>Blog &amp; content</li>
+          <li>Booking &amp; lead capture</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-num">02</div>
+      <div class="service-title">Web Applications</div>
+      <div class="service-body">
+        <p>Custom tools that replace spreadsheets, paper, and clunky off-the-shelf software.</p>
+        <ul>
+          <li>Internal dashboards</li>
+          <li>Customer &amp; client portals</li>
+          <li>Inventory &amp; scheduling</li>
+          <li>Reporting workflows</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-num">03</div>
+      <div class="service-title">Mobile Apps</div>
+      <div class="service-body">
+        <p>iOS &amp; Android companions that bring your business with you anywhere.</p>
+        <ul>
+          <li>Customer-facing apps</li>
+          <li>Field &amp; staff tools</li>
+          <li>Loyalty &amp; booking</li>
+          <li>Web-to-mobile extensions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">approach</div>
+      <h2>No middlemen.<br>No surprises.</h2>
+      <p>You work directly with the person building your project. Scope, price, and timeline are agreed before a single line of code is written.</p>
+    </div>
+
+    <div class="approach-grid">
+      <div class="approach-item">
+        <div class="num mono">01</div>
+        <h4>Direct line to the builder</h4>
+        <p>No account managers, no telephone game. Email the person writing the code.</p>
+      </div>
+      <div class="approach-item">
+        <div class="num mono">02</div>
+        <h4>Fixed scope, fixed price</h4>
+        <p>You know exactly what you're getting and what it costs before we start.</p>
+      </div>
+      <div class="approach-item">
+        <div class="num mono">03</div>
+        <h4>Modern stack, built to last</h4>
+        <p>Fast, secure, maintainable. The same tools that ship Fortune 500 software.</p>
+      </div>
+      <div class="approach-item">
+        <div class="num mono">04</div>
+        <h4>You own everything</h4>
+        <p>Code, designs, accounts, content. No lock-in. You walk away with all of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">recent work</div>
+      <h2>What we've shipped.</h2>
+      <p>A small but growing portfolio of client work.</p>
+    </div>
+
+    <div class="work-grid">
+      <a href="#" class="work-card">
+        <div class="work-thumb">
+          <img src="../clients/detail-by-dom/logo.png" alt="Detail by Dom logo" />
+        </div>
+        <div class="work-meta">
+          <span class="work-tag mono">website · 2026</span>
+          <h3>Detail by Dom</h3>
+          <p>Brand-driven landing page for a premium auto detailing business.</p>
+        </div>
+      </a>
+
+      <div class="work-card placeholder">
+        <div class="work-thumb">
+          <div class="plus">+</div>
+          <div>Your project here</div>
+        </div>
+        <div class="work-meta">
+          <span class="work-tag mono">available · 2026</span>
+          <h3>Let's build something.</h3>
+          <p>Booking new projects now. Get in touch below.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">Apps &amp; Tools</div>
+      <h2>Built for everyone.</h2>
+      <p>Greenfield-made apps anyone can use — for budgeting, planning, tracking, and the small daily things that off-the-shelf software makes way too complicated.</p>
+    </div>
+
+    <div class="apps-grid">
+
+      <div class="app-card">
+        <div class="app-icon">$</div>
+        <h3>Budget Tracker</h3>
+        <p>A clean, simple monthly budget for individuals and families. No subscriptions, no ads, no learning curve.</p>
+        <div class="app-status coming"><span class="dot"></span>Coming Soon</div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">&#x1F33F;</div>
+        <h3>Diet Tracker</h3>
+        <p>Track meals, calories, and goals without the bloated feature creep of every other diet app.</p>
+        <div class="app-status coming"><span class="dot"></span>Coming Soon</div>
+      </div>
+
+      <div class="app-card">
+        <div class="app-icon">+</div>
+        <h3>More Coming</h3>
+        <p>New tools every few months. Got an idea for something you wish existed? Send it over — we might build it.</p>
+        <div class="app-status coming"><span class="dot"></span>In Development</div>
+      </div>
+
+    </div>
+
+    <div class="apps-cta">
+      <div>
+        <h3>Want a custom version for your business?</h3>
+        <p>Every Greenfield app can be branded, customized, or built from scratch for your team.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary">Contact Greenfield &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo">AB</div>
+      <div class="about-text">
+        <div class="section-label">about</div>
+        <h2>Hi, I'm Ashley.</h2>
+        <p>Greenfield is a one-person studio. I build websites and applications for small businesses that want software that actually fits how they work.</p>
+        <p>I come from inside a busy small business myself, so I know what it's like when generic tools don't quite fit and off-the-shelf software costs more than it saves. I build the in-between.</p>
+        <p>Based in Fort Worth, Texas. Available everywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">contact</div>
+      <h2>Have a project in mind?</h2>
+      <p>Send a note. I'll get back to you within a business day.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>The fastest way to start a conversation is email.</p>
+        <a href="mailto:hello@greenfield.build" class="email-link">hello@greenfield.build</a>
+        <div class="meta">
+          <strong>Response time</strong>
+          Within 1 business day, every time.
+        </div>
+        <div class="meta">
+          <strong>Service area</strong>
+          Remote everywhere. In-person around DFW.
+        </div>
+      </div>
+
+      <form onsubmit="handleSubmit(event)">
+        <div class="field">
+          <label for="name">name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div class="field">
+          <label for="email">email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="field">
+          <label for="type">project type</label>
+          <select id="type" name="type" required>
+            <option value="">Choose one…</option>
+            <option>Website</option>
+            <option>Web Application</option>
+            <option>Mobile App</option>
+            <option>Not sure yet — let's talk</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">tell me about your project</label>
+          <textarea id="message" name="message" placeholder="What are you trying to build? Any deadlines or budget in mind?"></textarea>
+        </div>
+        <button type="submit">Send message &rarr;</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="wordmark">
+      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line x1="4" y1="9"  x2="28" y2="9"  stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.35"/>
+        <line x1="4" y1="15" x2="28" y2="15" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.6"/>
+        <line x1="4" y1="21" x2="28" y2="21" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round" opacity="0.85"/>
+        <line x1="4" y1="27" x2="28" y2="27" stroke="#16A34A" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      Greenfield
+    </div>
+    <div>&copy; <span id="year"></span> Greenfield &middot; Built by Ashley Brown</div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function handleSubmit(e){
+    e.preventDefault();
+    const f = e.target;
+    const body = encodeURIComponent(
+      `Name: ${f.name.value}\nEmail: ${f.email.value}\nProject type: ${f.type.value}\n\n${f.message.value}`
+    );
+    window.location.href = `mailto:hello@greenfield.build?subject=${encodeURIComponent('New project inquiry — ' + f.name.value)}&body=${body}`;
+  }
+</script>
+
+</body>
+</html>
